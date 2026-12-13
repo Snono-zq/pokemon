@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "name": "黑发白衬衣眼镜娘 (专属像素桌宠)",
+  "description": "以角色9-3为原型提取的72x72原生像素序列帧：黑发丸子头与绿色发卡、角色16-2无镜片黑框眼镜、移植角色9-1纯白带阴影衬衣与干净黑裤，包含待机/互动/睡觉以及由同源素材适配的射箭/怕晒打伞/骑车摔倒/读书/打羽毛球共8组动作。",
+  "frame_size": [
+    72,
+    72
+  ],
+  "default_state": "idle",
+  "states": {
+    "idle": {
+      "label": "待机",
+      "description": "自然轻呼吸待机，黑发配绿色发卡、无镜片黑框眼镜、纯白衬衣与利落黑裤",
+      "fps": 7,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "interact": {
+      "label": "互动",
+      "description": "开心跳起微笑，冒出像素红心与金色星光",
+      "fps": 9,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "sleep": {
+      "label": "睡觉",
+      "description": "隔着黑框眼镜闭眼轻呼吸打盹，飘出蓝色Zzz气泡",
+      "fps": 3,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "archery": {
+      "label": "彩蛋1",
+      "description": "举起传统弯木弓搭箭拉弦瞄准，松弦射出木箭命中红色准星",
+      "fps": 7,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "sun_umbrella": {
+      "label": "彩蛋2",
+      "description": "大太阳冒出时眯眼抬手挡光冒汗，撑开天蓝拼色遮阳伞安心乘凉",
+      "fps": 5,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "bike_fall": {
+      "label": "彩蛋3",
+      "description": "骑着薄荷绿像素小单车压石子翘头翻倒，坐地歪眼镜转金星后起身",
+      "fps": 6,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "reading": {
+      "label": "彩蛋4",
+      "description": "双手捧起蓝金厚书专注阅读、抬手翻页并露出会心微笑（循环）",
+      "fps": 3,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "badminton": {
+      "label": "彩蛋5",
+      "description": "持拍屈膝起跳大力挥拍扣杀，拉出实心白青金月牙弧光并稳稳落地",
+      "fps": 8,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    }
+  }
+}

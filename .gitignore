@@ -1,0 +1,25 @@
+# Raw sprite extraction library (only processed assets/pets/ are needed)
+asset/
+
+# Build & packaging outputs (kept locally, excluded from Git)
+dist/
+dist_mac/
+build/
+*.spec
+
+# Runtime local user config
+user_config.json
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

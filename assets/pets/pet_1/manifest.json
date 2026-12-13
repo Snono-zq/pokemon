@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0",
+  "name": "黑发眼镜娘 (初版6动作)",
+  "description": "以角色9-3为原型提取的72x72原生像素序列帧：黑发丸子头与绿色发卡、替换为角色16-2无镜片黑框眼镜、保留原版白黑金饰服装，包含待机/互动/睡觉与翻滚/聚光灯舞/无人机陪伴共6组动作。",
+  "frame_size": [
+    72,
+    72
+  ],
+  "default_state": "idle",
+  "states": {
+    "idle": {
+      "label": "待机",
+      "description": "自然轻呼吸待机，黑发配绿色发卡与无镜片黑框眼镜",
+      "fps": 7,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "interact": {
+      "label": "互动",
+      "description": "开心跳起微笑，冒出像素红心与金色星光",
+      "fps": 9,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "sleep": {
+      "label": "睡觉",
+      "description": "隔着黑框眼镜闭眼安静打盹，飘出蓝色Zzz气泡",
+      "fps": 3,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "roll": {
+      "label": "翻滚",
+      "description": "蜷缩翻滚一圈并踢起像素尘块",
+      "fps": 10,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "spotlight": {
+      "label": "聚光灯舞",
+      "description": "兔耳迷你无人机打下彩色聚光灯，跟着节奏开心跳动",
+      "fps": 8,
+      "loop": false,
+      "next_state": "idle",
+      "motion": "none",
+      "move_speed": 0.0
+    },
+    "drone_buddy": {
+      "label": "无人机陪伴",
+      "description": "迷你无人机在头顶安静悬停陪伴，循环待机展示",
+      "fps": 5,
+      "loop": true,
+      "next_state": null,
+      "motion": "none",
+      "move_speed": 0.0
+    }
+  }
+}

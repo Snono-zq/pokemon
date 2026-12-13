@@ -1,0 +1,53 @@
+name: Build macOS Desktop Pet (.app)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64-apple-silicon
+          - os: macos-15-intel
+            arch: x86_64-intel
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime and build dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "PySide6==6.7.3" "Pillow>=10.0.0,<12.0.0" "pyinstaller>=6.0.0"
+
+      - name: Verify both pet asset packs
+        run: |
+          python3 -B scripts/verify_assets.py --pet-id default
+          python3 -B scripts/verify_assets.py --pet-id pet_1
+
+      - name: Build Pokemon.app (white-shirt + 5 custom actions)
+        run: |
+          python3 -B scripts/build_mac.py --name Pokemon --pet-id default --dist-dir dist_mac/default --zip
+
+      - name: Build pet_1.app (previous 6-action version)
+        run: |
+          python3 -B scripts/build_mac.py --name pet_1 --pet-id pet_1 --dist-dir dist_mac/pet_1 --zip
+
+      - name: Upload macOS .app archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: Pokemon-and-pet_1-macOS-${{ matrix.arch }}
+          if-no-files-found: error
+          path: |
+            dist_mac/default/Pokemon-macOS.zip
+            dist_mac/pet_1/pet_1-macOS.zip
